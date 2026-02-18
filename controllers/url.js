@@ -25,6 +25,7 @@ async function createShortUrl(req, res) {
         shortId: shortId,
         redirectURL: body.url,
         visitedHistory: [],
+        createdBy:req.user._id
     });
     
        res.redirect("/");

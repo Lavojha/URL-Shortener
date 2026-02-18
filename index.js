@@ -1,10 +1,12 @@
 const express=require('express');
 const path=require('path');
+const cookieParser=require('cookie-parser');
 const app=express();
 const PORT=8000;
 
 const mongoose=require('mongoose');
 const connectDB=require('./config');
+const {restrictToLoggedInUsersOnly, checkAuth}=require('./middleware/auth');
 const Url=require('./models/url');
 
 const urlRoutes=require('./routes/url');
@@ -25,9 +27,10 @@ app.set("views", path.resolve("./views"));
 
 app.use(express.json());
 app.use(express.urlencoded({extended:false}));
+app.use(cookieParser());
 
-app.use("/url",urlRoutes);
-app.use("/",staticRouter);
+app.use("/url", restrictToLoggedInUsersOnly, urlRoutes);
+app.use("/", checkAuth, staticRouter);
 app.use("/user",userRoutes);
 
 
